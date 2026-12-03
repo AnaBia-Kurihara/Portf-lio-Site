@@ -70,7 +70,8 @@ async function create(container, url, { reduced = false, aoBeijar = null } = {})
   function tocar(nome) {
     if (nome === atual || !A[nome]) return;
     A[nome].reset().setEffectiveWeight(1).play();
-    A[atual].crossFadeTo(A[nome], reduced ? 0.01 : 0.35, false);
+    // entrar e sair da caminhada é rápido; os outros gestos misturam com calma
+    A[atual].crossFadeTo(A[nome], reduced ? 0.01 : nome === "andar" || atual === "andar" ? 0.18 : 0.35, false);
     A[nome].paused = false;
     atual = nome;
   }
@@ -148,7 +149,7 @@ async function create(container, url, { reduced = false, aoBeijar = null } = {})
     update({ dt, look, eye, blink, el, progresso, mobile }) {
       if (!el) return;
       const t = alvo(el, mobile, progresso);
-      if (el !== palcoEl) { if (palcoEl) viagem = 1.3; palcoEl = el; chegada = 0; gesto = null; tocaT = -1; toques = 0; }
+      if (el !== palcoEl) { if (palcoEl) viagem = 0.8; palcoEl = el; chegada = 0; gesto = null; tocaT = -1; toques = 0; }
       viagem = Math.max(0, viagem - dt);
       // desfile de entrada: vem do fundo da passarela até o lugar dela
       if (desfileT >= 0) {
@@ -160,7 +161,7 @@ async function create(container, url, { reduced = false, aoBeijar = null } = {})
         }
         document.body.classList.toggle("desfilando", desfileT >= 0 && desfileT < T_DESFILE + 3.6);
       }
-      const k = reduced || mobile || desfileT >= 0 || pos.x === null ? 1e3 : viagem > 0 ? 3.6 : 14;
+      const k = reduced || mobile || desfileT >= 0 || pos.x === null ? 1e3 : viagem > 0 ? 7.5 : 16; // 7.5: cruza a tela em ~0,4 s
       const dx = t.x - (pos.x ?? t.x);
       pos.x = damp(pos.x ?? t.x, t.x, k, dt); pos.y = damp(pos.y, t.y, k, dt); pos.s = damp(pos.s, t.s, k, dt);
       const andando = viagem > 0 && Math.abs(dx) > 30 && !reduced && !mobile;
@@ -169,6 +170,7 @@ async function create(container, url, { reduced = false, aoBeijar = null } = {})
       const modo = el.dataset.modo || "corpo";
       let clipe = el.dataset.clipe || "idle", alvoYaw = parseFloat(el.dataset.giro || 0), tacaMao = false, tacaMesa = modo === "mesa", recuo = 0;
       if (!andando) chegada += dt;
+      A.andar.timeScale = andando ? 1.8 : 1; // passos mais rápidos enquanto ela atravessa a tela
       if (andando) { clipe = "andar"; alvoYaw = Math.sign(dx) * 1.15; }
       else if (modo === "mastro") alvoYaw = 0.72 * Math.tanh(3 * Math.sin(desce * 13)); // gira em volta do mastro
       else if (modo === "armario" && progresso > 0.34 && progresso < 0.74) {
@@ -226,7 +228,7 @@ async function create(container, url, { reduced = false, aoBeijar = null } = {})
       if (tacaMesaObj) tacaMesaObj.visible = tacaMesa && mesaK > 0.5;
 
       // mesa sobe do chão quando ela chega
-      mesaK = damp(mesaK, modo === "mesa" && !andando ? 1 : 0, reduced ? 1e3 : modo === "mesa" ? 7 : 14, dt);
+      mesaK = damp(mesaK, modo === "mesa" && !andando ? 1 : 0, reduced ? 1e3 : modo === "mesa" ? 10 : 16, dt);
       cenario.forEach((o) => {
         o.visible = mesaK > 0.03;
         o.position.copy(base.get(o)); o.scale.copy(escala.get(o)).multiplyScalar(Math.max(0.001, mesaK));
@@ -235,13 +237,13 @@ async function create(container, url, { reduced = false, aoBeijar = null } = {})
       if (cadeira) cadeira.position.x = base.get(cadeira).x - 0.17 * recuo;
 
       // mastro: fica no eixo do giro e a boneca se agarra nele
-      noMastro = damp(noMastro, modo === "mastro" && !andando ? 1 : 0, reduced ? 1e3 : 8, dt);
+      noMastro = damp(noMastro, modo === "mastro" && !andando ? 1 : 0, reduced ? 1e3 : 11, dt);
       model.position.z = -0.215 * noMastro;
       mastro.visible = noMastro > 0.6; sombra.visible = noMastro < 0.3;
       mastro.scale.set(2 / pos.s, 1, 2 / pos.s);
 
       // ---------- lugar e giro ----------
-      yaw = damp(yaw, alvoYaw, reduced ? 1e3 : 6, dt);
+      yaw = damp(yaw, alvoYaw, reduced ? 1e3 : andando ? 12 : 8, dt);
       palco.position.set(pos.x, H - pos.y, 0); palco.scale.setScalar(pos.s);
       giro.rotation.y = yaw;
       model.updateMatrixWorld(true);

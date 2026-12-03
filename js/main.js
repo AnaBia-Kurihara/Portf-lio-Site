@@ -457,7 +457,7 @@
     const s = document.createElement("script");
     s.type = "module";
     s.onerror = usar2D;
-    s.src = "js/avatar3d.js?v=22";
+    s.src = "js/avatar3d.js?v=23";
     document.body.appendChild(s);
     const start = async () => {
       try {
