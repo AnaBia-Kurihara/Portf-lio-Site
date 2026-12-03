@@ -1,0 +1,5 @@
+# configurações locais do editor e do sistema
+.claude/
+.DS_Store
+__pycache__/
+*.pyc

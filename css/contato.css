@@ -1,0 +1,27 @@
+/* Contato: a boneca toca as setas e os cartões das redes saltam delas */
+.contact { padding-top: 6rem; }
+.cartoes { position: relative; display: flex; gap: 28px; margin-bottom: auto; padding-bottom: 1.5rem; }
+.cartao { width: min(36vw, 50vh); flex: none; background: #fbefe9; color: #3a1d14; border-radius: 14px; padding: 8px 8px 0; box-shadow: 0 0 0 2px #d9a066, 0 24px 50px -18px rgba(0, 0, 0, 0.7); opacity: 0; visibility: hidden; transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.04) rotate(-8deg); transition: transform 0.7s cubic-bezier(0.55, 0, 0.75, 0.2), opacity 0.2s 0.5s, visibility 0s 0.7s; }
+.cartao.aberto { opacity: 1; visibility: visible; transform: rotate(-1.6deg); transition: transform 0.85s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.2s, visibility 0s; }
+.cartao.aberto:nth-child(2) { transform: rotate(1.4deg); }
+.cartao.aberto:hover, .cartao.aberto:focus-visible { transform: rotate(0) translateY(-5px); transition-duration: 0.3s; }
+.cartao img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 565; object-fit: cover; border-radius: 8px; }
+.cartao-leg { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.4rem 0.55rem; min-width: 0; }
+.cartao-leg b { font-family: "Fraunces", serif; font-weight: 800; }
+.cartao-leg span { font-size: 0.78rem; opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.cartao-leg i { font-style: normal; flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #5a311d; color: #fbefe9; font-size: 0.85rem; }
+.arrow-link.tocada::after { animation: seta 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes seta { 40% { transform: translate(5px, -5px) scale(1.7); } }
+@media (max-width: 820px) {
+  .contact { padding-top: 5rem; padding-bottom: 1rem; }
+  .contact-title { margin-bottom: 0.8rem; font-size: 2.1rem; }
+  .contact-grid { gap: 1rem; padding: 1.2rem 1.4rem; }
+  .contact-col h4:not(:first-child) { margin-top: 0.9rem; }
+  .signature { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+  .cartoes { gap: 12px; }
+  .cartao { width: calc(50% - 6px); padding: 5px 5px 0; }
+  .cartao-leg span { display: none; }
+  .cartao-leg { justify-content: space-between; }
+  .contact-col:has([data-seta]) { min-height: 200px; display: flex; flex-direction: column; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .cartao, .cartao.aberto { transition: none; } .arrow-link.tocada::after { animation: none; } }

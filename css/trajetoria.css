@@ -1,0 +1,37 @@
+/* Trajetória: linha do tempo no meio, com a boneca escorregando por ela */
+.career { padding-right: clamp(16px, 5vw, 5rem); padding-left: clamp(16px, 5vw, 5rem); }
+.trilho { position: relative; max-width: 1180px; margin: 0 auto; padding: 6rem 0 5rem; }
+.trilho .mastro { position: absolute; top: 0; bottom: 0; left: 50%; width: 260px; height: auto; translate: -50% 0; pointer-events: none; }
+.trilho .mastro::before, .trilho .mastro::after { content: ""; position: absolute; left: 50%; top: 0; width: 4px; translate: -50% 0; border-radius: 4px; }
+.trilho .mastro::before { bottom: 0; background: var(--line); }
+.trilho .mastro::after { height: max(0px, var(--y, 0px)); background: linear-gradient(var(--accent-2), #f2a7bb 60%); }
+.trilho .timeline { padding-left: 0; max-width: none; gap: 3.5rem; }
+.trilho .job { grid-template-columns: 1fr 1fr; grid-template-areas: "role years" "role desc"; column-gap: 310px; row-gap: 0.5rem; border: 0; padding: 1.6rem 0; }
+.trilho .job-role { grid-area: role; text-align: right; }
+.trilho .job-years { grid-area: years; }
+.trilho .job-years br { display: none; }
+.trilho .job-desc { grid-area: desc; }
+/* os lados se alternam */
+.trilho .job:nth-of-type(even) { grid-template-areas: "years role" "desc role"; }
+.trilho .job:nth-of-type(even) .job-role { text-align: left; }
+.trilho .job:nth-of-type(even) .job-years, .trilho .job:nth-of-type(even) .job-desc { text-align: right; justify-items: end; }
+.trilho .job > * { transition: opacity 0.5s, transform 0.5s; opacity: 0.55; }
+.trilho .job.ativo > * { opacity: 1; }
+.trilho .job.ativo .job-role { transform: scale(1.04); }
+.trilho .edu-title { position: relative; width: fit-content; margin: 4rem auto 2rem; padding: 0.3rem 1.6rem; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; }
+@media (max-width: 820px) {
+  .trilho { padding: 3rem 0 3rem 96px; }
+  .trilho .mastro { left: 40px; width: 84px; }
+  .trilho .job, .trilho .job:nth-of-type(even) { grid-template-columns: 1fr; grid-template-areas: "role" "years" "desc"; }
+  .trilho .job-role, .trilho .job:nth-of-type(even) .job-years, .trilho .job:nth-of-type(even) .job-desc { text-align: left; justify-items: start; }
+  .trilho .job.ativo .job-role { transform: none; }
+  .trilho .edu-title { margin: 2.5rem 0 1rem; font-size: 1.4rem; }
+}
+.nav .ir-pro { color: var(--accent); }
+/* fotos do estágio, como polaroides */
+.job-fotos { display: flex; justify-content: flex-end; align-items: flex-start; gap: 14px; margin-top: 1rem; }
+.job-fotos img { height: clamp(140px, 13vw, 200px); width: auto; max-width: 48%; object-fit: cover; padding: 6px 6px 20px; background: #fbefe9; border-radius: 6px; box-shadow: 0 0 0 1.5px #d9a066, 0 16px 30px -14px rgba(0, 0, 0, 0.7); rotate: -4deg; transition: rotate 0.4s, scale 0.4s; }
+.job-fotos img + img { rotate: 3deg; margin-top: 12px; }
+.job-fotos img:hover { rotate: 0deg; scale: 1.06; }
+.trilho .job:nth-of-type(even) .job-fotos { justify-content: flex-start; }
+@media (max-width: 820px) { .job-fotos, .trilho .job:nth-of-type(even) .job-fotos { justify-content: flex-start; } .job-fotos img { height: 130px; } }

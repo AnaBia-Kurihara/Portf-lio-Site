@@ -1,0 +1,168 @@
+/* Versão séria — layout limpo (capa igual, seções grandes e arejadas) */
+
+/* capa e topo: mesmos tamanhos de antes */
+.top { padding-block: 10px; }
+.hero { min-height: 0; padding-block: clamp(32px, 4.5vw, 56px) clamp(56px, 7vw, 96px); gap: clamp(28px, 4vw, 56px); }
+h1 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); }
+.papel { margin-top: 14px; }
+.cta { margin-top: 22px; }
+.painel { min-height: 338px; }
+.abas button { padding-block: 9px; }
+.sql { padding: 12px 20px; min-height: 88px; font-size: 0.87rem; }
+.res { padding: 4px 20px 12px; }
+td { padding-block: 6px; } th { padding-block: 7px 5px; }
+.nav { gap: 26px; }
+.nav a { font: 400 0.74rem "Geist Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* blocos */
+.bloco { padding: clamp(72px, 10vw, 140px) var(--pad) 0; max-width: 1360px; margin: 0 auto; }
+.bloco-cab { display: flex; align-items: baseline; gap: 18px; margin-bottom: clamp(32px, 4vw, 56px); }
+.idx { font: 400 0.8rem "Geist Mono", monospace; color: var(--cor); letter-spacing: 0.08em; }
+.bloco-cab h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.bloco h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+.org { color: var(--cor); margin-top: 3px; font-size: 0.92rem; }
+.desc { color: var(--fraco); font-size: 0.95rem; line-height: 1.6; }
+.tags { margin-top: 16px; gap: 6px 14px; font-size: 0.76rem; }
+.sub { font-size: 1rem; margin: 56px 0 4px; color: var(--fraco); font-weight: 500; font-family: "Geist Mono", monospace; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* entrada suave */
+.rev { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rev.visto { opacity: 1; transform: none; }
+
+/* 01 sobre */
+.lead { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.45; letter-spacing: -0.015em; max-width: 34em; text-wrap: pretty; }
+.fatos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; margin-top: clamp(40px, 5vw, 64px); max-width: 1100px; }
+.fatos h3, .rodape-grade h3, .g-cab { font: 400 0.74rem "Geist Mono", monospace; color: var(--fraco); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+.fatos li { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px solid var(--linha); font-size: 0.95rem; }
+.fatos li span:last-child { color: var(--fraco); text-align: right; }
+
+/* 02 o que eu faço: acordeão */
+.acordeao details { border-top: 1px solid var(--linha); }
+.acordeao details:last-child { border-bottom: 1px solid var(--linha); }
+.acordeao summary { display: grid; grid-template-columns: 56px minmax(0, 1fr) 28px; align-items: center; gap: 16px; padding: 26px 0; cursor: pointer; list-style: none; }
+.acordeao summary::-webkit-details-marker { display: none; }
+.acordeao summary .n { font: 400 0.8rem "Geist Mono", monospace; color: var(--fraco); }
+.acordeao summary h3 { font-size: clamp(1.2rem, 2.3vw, 1.9rem); letter-spacing: -0.03em; transition: color 0.2s; }
+.acordeao summary:hover h3, .acordeao details[open] h3 { color: var(--cor); }
+.mais { position: relative; width: 18px; height: 18px; justify-self: end; }
+.mais::before, .mais::after { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; background: currentColor; transition: rotate 0.25s; }
+.mais::after { rotate: 90deg; }
+.acordeao details[open] .mais::after { rotate: 0deg; }
+.ac-corpo { padding: 0 44px 30px 72px; max-width: 900px; }
+.ac-corpo p { color: var(--fraco); font-size: 1rem; line-height: 1.65; }
+
+/* 03 experiência e formação */
+.tempo li { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; padding: 24px 0; border-top: 1px solid var(--linha); }
+.tempo li:last-child { border-bottom: 1px solid var(--linha); }
+.tempo time { font: 400 0.84rem/1.6 "Geist Mono", monospace; color: var(--fraco); font-variant-numeric: tabular-nums; }
+.sub + .tempo li:first-child { border-top: 0; }
+
+/* 04 projetos: cards lado a lado com contador */
+.contador { margin-left: auto; display: flex; align-items: center; gap: 6px; font: 400 0.85rem "Geist Mono", monospace; color: var(--fraco); }
+.contador .atual { color: var(--txt); }
+.seta { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--linha); margin-left: 8px; font-size: 1rem; transition: border-color 0.2s, color 0.2s; }
+.seta:hover { border-color: var(--cor); color: var(--cor); }
+.trilho-proj { display: grid; grid-auto-flow: column; grid-auto-columns: min(400px, 82vw); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 18px; scrollbar-width: thin; scrollbar-color: var(--linha) transparent; }
+.trilho-proj:focus-visible { outline-offset: 6px; }
+.pc { scroll-snap-align: start; display: flex; flex-direction: column; background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 26px; transition: border-color 0.25s, transform 0.25s; }
+.pc:hover { border-color: color-mix(in srgb, var(--cor) 55%, var(--linha)); transform: translateY(-3px); }
+.pc-topo { display: flex; justify-content: space-between; gap: 12px; font: 400 0.72rem "Geist Mono", monospace; color: var(--fraco); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 36px; }
+.pc-topo .n { color: var(--cor); }
+.pc h3 { font-size: 1.45rem; letter-spacing: -0.03em; margin-bottom: 12px; }
+.pc-num { display: flex; gap: 28px; margin-bottom: 12px; }
+.pc-num dd { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+.pc-num dt { font-size: 0.78rem; color: var(--fraco); }
+.pc .tags { margin-top: auto; padding-top: 20px; }
+.pc .links { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 0.9rem; }
+
+/* 05 certificações e 06 tecnologias */
+.numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--linha); margin-bottom: 48px; }
+.numeros div { padding: 26px 0; }
+.numeros div + div { padding-left: 28px; border-left: 1px solid var(--linha); }
+.numeros b { display: block; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+.numeros span { color: var(--fraco); font-size: 0.92rem; }
+.grupos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; align-items: start; }
+.g-cab { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.g-cab .n { color: var(--dado); }
+.grupo h3 { padding-bottom: 12px; border-bottom: 1px solid var(--linha); margin-bottom: 10px; }
+.grupo ul:not(.pilulas) li { padding: 5px 0; color: var(--fraco); font-size: 0.88rem; line-height: 1.45; }
+.pilulas { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.pilulas li { padding: 6px 12px; border: 1px solid var(--linha); border-radius: 999px; font: 400 0.8rem "Geist Mono", monospace; transition: border-color 0.2s, color 0.2s; }
+.pilulas li:hover { border-color: var(--cor); color: var(--cor); }
+
+/* 07 contato */
+.contato { padding-bottom: 48px; }
+.gigante { font-size: clamp(3.4rem, 11vw, 9.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; margin-bottom: clamp(32px, 4vw, 56px); }
+.rodape-grade { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; padding-top: 28px; border-top: 1px solid var(--linha); }
+.rodape-grade > div { display: grid; align-content: start; gap: 6px; }
+.email { font-size: 1.05rem; font-weight: 500; overflow-wrap: anywhere; }
+.email:hover, .seta-link:hover { color: var(--cor); }
+.copiar { justify-self: start; margin-top: 6px; font: 400 0.78rem "Geist Mono", monospace; color: var(--fraco); text-decoration: underline; text-underline-offset: 4px; }
+.copiar:hover { color: var(--cor); }
+.seta-link { width: fit-content; font-weight: 500; }
+.seta-link::after { content: " ↗"; color: var(--cor); }
+.assina { text-align: right; color: var(--fraco); font-size: 0.9rem; }
+
+@media (max-width: 1120px) { .nav { inset-block-start: 55px; } .nav a { font: 400 1rem "Geist", sans-serif; letter-spacing: 0; text-transform: none; } .grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .tempo li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .fatos { grid-template-columns: minmax(0, 1fr); }
+  .rodape-grade { grid-template-columns: 1fr 1fr; }
+  .assina { text-align: left; }
+}
+@media (max-width: 560px) {
+  .bloco-cab { flex-wrap: wrap; }
+  .contador { width: 100%; margin-left: 0; }
+  .acordeao summary { grid-template-columns: 34px minmax(0, 1fr) 20px; padding: 20px 0; }
+  .ac-corpo { padding: 0 0 24px; }
+  .numeros { grid-template-columns: minmax(0, 1fr); }
+  .numeros div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--linha); }
+  .grupos, .rodape-grade { grid-template-columns: minmax(0, 1fr); }
+  .painel { min-height: 330px; }
+  .pc { padding: 22px; }
+}
+
+/* ---------- tamanhos menores (seções mais enxutas; a capa fica igual) ---------- */
+.bloco { padding-top: clamp(48px, 6vw, 84px); max-width: 1180px; font-size: 0.92rem; }
+.bloco-cab { margin-bottom: clamp(20px, 2.4vw, 32px); gap: 12px; }
+.bloco-cab h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); letter-spacing: -0.035em; }
+.idx { font-size: 0.72rem; }
+.bloco h3 { font-size: 0.95rem; }
+.org { font-size: 0.84rem; }
+.desc { font-size: 0.86rem; line-height: 1.55; }
+.tags { font-size: 0.7rem; margin-top: 12px; }
+.sub { margin-top: 36px; font-size: 0.7rem; }
+.lead { font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.6; max-width: 46em; }
+.fatos { margin-top: 28px; gap: 16px 48px; }
+.fatos h3, .rodape-grade h3, .g-cab { font-size: 0.66rem; }
+.fatos li { font-size: 0.86rem; padding: 8px 0; }
+.acordeao summary { padding: 16px 0; grid-template-columns: 44px minmax(0, 1fr) 24px; }
+.acordeao summary h3 { font-size: clamp(1rem, 1.4vw, 1.2rem); letter-spacing: -0.02em; }
+.acordeao summary .n { font-size: 0.72rem; }
+.mais { width: 14px; height: 14px; } .mais::before, .mais::after { width: 14px; top: 6px; }
+.ac-corpo { padding: 0 36px 20px 60px; }
+.ac-corpo p { font-size: 0.88rem; }
+.tempo li { padding: 16px 0; gap: 24px; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1.3fr); }
+.tempo time { font-size: 0.76rem; }
+.trilho-proj { grid-auto-columns: min(330px, 80vw); gap: 16px; }
+.pc { padding: 20px; border-radius: 12px; }
+.pc-topo { margin-bottom: 22px; font-size: 0.66rem; }
+.pc h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.pc-num dd { font-size: 1.15rem; } .pc-num dt { font-size: 0.72rem; }
+.pc .links { font-size: 0.84rem; margin-top: 14px; padding-top: 12px; }
+.contador { font-size: 0.76rem; }
+.seta { width: 32px; height: 32px; font-size: 0.85rem; }
+.numeros { margin-bottom: 32px; }
+.numeros div { padding: 16px 0; }
+.numeros div + div { padding-left: 22px; }
+.numeros b { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+.numeros span { font-size: 0.8rem; }
+.grupos { gap: 28px 24px; }
+.grupo ul:not(.pilulas) li { font-size: 0.8rem; padding: 4px 0; }
+.pilulas li { font-size: 0.72rem; padding: 5px 10px; }
+.gigante { font-size: clamp(2.4rem, 6vw, 4.6rem); margin-bottom: 24px; }
+.rodape-grade { padding-top: 20px; gap: 24px; }
+.email { font-size: 0.95rem; }
+.assina, .rodape-grade p { font-size: 0.84rem; }
+@media (max-width: 860px) { .tempo li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+@media (max-width: 560px) { .acordeao summary { grid-template-columns: 30px minmax(0, 1fr) 18px; } .ac-corpo { padding: 0 0 18px; } }
